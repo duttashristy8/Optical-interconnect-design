@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optical Interconnect Simulator</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f172a;
+    font-family:Arial, sans-serif;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin:20px;
+}
+
+.container{
+    position:relative;
+    width:900px;
+    margin:40px auto;
+    height:250px;
+}
+
+.device{
+    width:180px;
+    height:120px;
+    background:#1e293b;
+    border-radius:10px;
+    position:absolute;
+    top:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 0 15px rgba(0,255,255,.4);
+}
+
+#tx{left:0;}
+#rx{right:0;}
+
+.fiber{
+    position:absolute;
+    left:180px;
+    top:116px;
+    width:540px;
+    height:8px;
+    background:#555;
+    border-radius:5px;
+}
+
+.light{
+    position:absolute;
+    left:180px;
+    top:108px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:cyan;
+    box-shadow:0 0 20px cyan;
+    display:none;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+    background:#2563eb;
+    color:white;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#status{
+    margin-top:25px;
+    font-size:22px;
+    color:#00ff99;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Optical Interconnect Design Simulator </h1>
+
+<div class="container">
+
+<div class="device" id="tx">
+Laser TX
+</div>
+
+<div class="fiber"></div>
+
+<div class="light" id="pulse"></div>
+
+<div class="device" id="rx">
+Photo RX
+</div>
+
+</div>
+
+<button onclick="sendSignal()">
+Send Optical Signal
+</button>
+
+<div id="status">
+Ready
+</div>
+
+<script>
+
+function sendSignal(){
+
+let pulse=document.getElementById("pulse");
+
+pulse.style.display="block";
+pulse.style.left="180px";
+
+document.getElementById("status").innerHTML=
+"Laser transmitting optical pulse...";
+
+let pos=180;
+
+let timer=setInterval(function(){
+
+pos+=5;
+
+pulse.style.left=pos+"px";
+
+if(pos>=800){
+
+clearInterval(timer);
+
+document.getElementById("status").innerHTML=
+"Receiver received optical signal successfully.";
+
+pulse.style.display="none";
+
+}
+
+},10);
+
+}
+
+</script>
+
+</body>
+</html>
